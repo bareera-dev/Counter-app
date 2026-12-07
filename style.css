@@ -1,0 +1,86 @@
+/* Reset and Base Styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 20px;
+}
+
+/* White Card Container */
+.counter-card {
+  background: #ffffff;
+  padding: 45px 35px;
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+  text-align: center;
+  width: 100%;
+  max-width: 360px;
+}
+
+/* Purple Title matching the image */
+h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #5b46b6;
+  margin-bottom: 25px;
+}
+
+/* Large Dark Counter Number */
+h2 {
+  font-size: 4.5rem;
+  font-weight: 700;
+  color: #333333;
+  margin-bottom: 35px;
+}
+
+/* 2-Row Button Layout */
+.button-group {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  max-width: 280px;
+  margin: 0 auto;
+}
+
+button {
+  border: none;
+  padding: 13px 24px;
+  font-size: 1rem;
+  font-weight: 500;
+  border-radius: 8px;
+  cursor: pointer;
+  color: #ffffff;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  opacity: 0.92;
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+/* Button Colors matching your image */
+button:nth-of-type(1) {
+  background-color: #28a745; /* Increase - Green */
+}
+
+button:nth-of-type(2) {
+  background-color: #dc3545; /* Decrease - Red */
+}
+
+button:nth-of-type(3) {
+  background-color: #7963d2; /* Reset - Purple */
+}
