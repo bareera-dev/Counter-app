@@ -3,29 +3,105 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Modern Counter App</title>
+  <title>TallyPro — Modern Counter Web App</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-
-    <div class="counter-card">
-
-    <h1>Counter App</h1>
-
-    <h2 id="count">0</h2>
-
-    <div class="button-group">
-
-      <button onclick="increase()">Increase</button>
-    <button onclick="decrease()">Decrease</button>
-    <button onclick="reset()">Reset</button>
-    
+  <!-- Top Navigation Bar -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="#" class="logo">Tally<span>Pro</span></a>
+      <nav class="nav-links">
+        <a href="#app">Counter</a>
+        <a href="#features">Features</a>
+        <button id="themeToggle" class="theme-btn" title="Toggle Dark Mode">🌙</button>
+      </nav>
     </div>
-  </div>
+  </header>
 
+  <!-- Main Workspace -->
+  <main id="app" class="main-content">
+    <section class="hero-header">
+      <h1>Smart Tally & Counter</h1>
+      <p>Track reps, inventory, scores, or habits with instant keyboard shortcuts and auto-save.</p>
+    </section>
 
-    <script src="script.js"></script>
-    
+    <div class="workspace-grid">
+      <!-- Primary Counter Card (Your Original Design Enhanced) -->
+      <div class="counter-card">
+        <div class="card-top">
+          <input type="text" id="counterLabel" class="label-input" value="Main Counter" aria-label="Counter Name">
+          <span class="saved-badge" id="saveStatus">Saved</span>
+        </div>
+
+        <h2 id="count">0</h2>
+
+        <!-- Quick Step Presets -->
+        <div class="step-controls">
+          <span class="step-label">Step:</span>
+          <button class="step-chip active" data-step="1">+1</button>
+          <button class="step-chip" data-step="5">+5</button>
+          <button class="step-chip" data-step="10">+10</button>
+          <input type="number" id="customStep" value="1" min="1" aria-label="Custom Step">
+        </div>
+
+        <!-- Primary Action Buttons -->
+        <div class="button-group">
+          <button class="btn btn-inc" onclick="increase()">Increase</button>
+          <button class="btn btn-dec" onclick="decrease()">Decrease</button>
+          <button class="btn btn-reset" onclick="reset()">Reset</button>
+        </div>
+
+        <p class="shortcut-hint">Shortcuts: <strong>↑</strong> / <strong>↓</strong> arrows • <strong>R</strong> to reset</p>
+      </div>
+
+      <!-- Side Panel: Activity History & Target Goal -->
+      <aside class="side-panel">
+        <div class="panel-card">
+          <h3>Target Goal</h3>
+          <div class="goal-row">
+            <input type="number" id="goalInput" placeholder="Set target (e.g. 100)" min="1">
+            <span id="goalPercent">0%</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+
+        <div class="panel-card history-card">
+          <div class="panel-header">
+            <h3>Recent Activity</h3>
+            <button class="clear-btn" onclick="clearHistory()">Clear</button>
+          </div>
+          <ul id="historyList" class="history-list">
+            <li class="empty-msg">No actions yet</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Features Section -->
+    <section id="features" class="features-section">
+      <div class="feature-item">
+        <h4>Auto-Save</h4>
+        <p>Your count, label, and goal stay saved in your browser even if you refresh.</p>
+      </div>
+      <div class="feature-item">
+        <h4>Keyboard Ready</h4>
+        <p>Count rapidly without touching your mouse using Up, Down, and R keys.</p>
+      </div>
+      <div class="feature-item">
+        <h4>Goal Tracking</h4>
+        <p>Set a target number and watch the live progress bar fill up in real time.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Website Footer -->
+  <footer class="footer">
+    <p>&copy; 2026 TallyPro Web App. Built with HTML, CSS & JavaScript.</p>
+  </footer>
+
+  <script src="script.js"></script>
 </body>
 </html>
